@@ -7,9 +7,9 @@ import 'dart:convert';
 
 import '../../Backend/AlterFunction.dart';
 import '../../Database/PostSppd.dart';
-import '../TickerProvider/SPPD.dart';
 
 bool _isDeleteMode = false;
+
 class SppdMain extends StatefulWidget {
   const SppdMain({Key? key, this.animationController}) : super(key: key);
 
@@ -20,7 +20,6 @@ class SppdMain extends StatefulWidget {
 }
 
 class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
-
   late AnimationController animationController;
   late AnimationController _shakeAnimationController;
   TextEditingController searchController = TextEditingController();
@@ -49,6 +48,7 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
     animationController.dispose();
     super.dispose();
   }
+
   Future<bool> _showConfirmationDialog(BuildContext context, String sppdNo) {
     return showDialog<bool>(
       context: context,
@@ -99,67 +99,60 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
       throw Exception('Failed to load SPPD');
     }
   }
+
   void filterSppdList(String query) {
     setState(() {
       filteredSppdList = sppdList
           .where((sppd) =>
-          sppd.index.toLowerCase().contains(query.toLowerCase()) ||
+              sppd.index.toLowerCase().contains(query.toLowerCase()) ||
               sppd.noSppd.toLowerCase().contains(query.toLowerCase()))
           .toList();
     });
   }
 
   Widget Header() {
-    return Padding(padding:EdgeInsets.only(top: 0,bottom: 0,left: 16,right: 16),
-    child:    Container(
-      width: double.infinity,
-      padding:EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(90),
-          bottomRight: Radius.circular(90),
+    return Padding(
+      padding: EdgeInsets.only(top: 0, bottom: 0, left: 16, right: 16),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(90),
+            bottomRight: Radius.circular(90),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Image.asset('assets/images/logo.jpg', height: 60),
+            SizedBox(width: 10),
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                'BP BATAM',
+                style: TextStyle(
+                  color: Color(0xFF10218B),
+                  fontSize: 30,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              Text(
+                'Badan Pengusahaan Batam',
+                style: TextStyle(
+                  color: Color(0xFFB28000),
+                  fontSize: 16,
+                ),
+              ),
+            ]),
+          ],
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Image.asset('assets/images/logo.jpg', height: 60),
-          SizedBox(width: 10),
-          Column(
-              crossAxisAlignment:CrossAxisAlignment.start,
-              children:[
-                Text(
-                  'BP BATAM',
-                  style: TextStyle(
-                    color: Color(0xFF10218B),
-                    fontSize: 30,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                Text(
-                  'Badan Pengusahaan Batam',
-                  style: TextStyle(
-                    color: Color(0xFFB28000) ,
-                    fontSize: 16,
-                  ),
-                ),
-              ]
-          ),
-
-
-        ],
-      ),
-    ),
     );
-
-
   }
-
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       children: <Widget>[
         Header(),
@@ -206,7 +199,8 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
                                 children: [
                                   Expanded(
                                     child: Container(
-                                      padding: EdgeInsets.symmetric(horizontal: 8),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 8),
                                       margin: EdgeInsets.all(8),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
@@ -215,7 +209,8 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
                                       ),
                                       child: Row(
                                         children: [
-                                          Icon(Icons.search, color: Colors.grey),
+                                          Icon(Icons.search,
+                                              color: Colors.grey),
                                           SizedBox(width: 8),
                                           Expanded(
                                             child: TextField(
@@ -250,7 +245,8 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
                                         shape: BoxShape.circle,
                                         color: Colors.green,
                                       ),
-                                      child: Icon(Icons.add, color: Colors.white),
+                                      child:
+                                          Icon(Icons.add, color: Colors.white),
                                     ),
                                   ),
                                   // Delete Button
@@ -259,23 +255,32 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
                                       setState(() {
                                         _isDeleteMode = !_isDeleteMode;
                                         if (_isDeleteMode) {
-                                          _shakeAnimationController.repeat(reverse: true); // Start shaking animation
+                                          _shakeAnimationController.repeat(
+                                              reverse:
+                                                  true); // Start shaking animation
                                         } else {
-                                          _shakeAnimationController.reset(); // Stop shaking animation
+                                          _shakeAnimationController
+                                              .reset(); // Stop shaking animation
                                         }
                                       });
                                     },
                                     child: Transform.scale(
-                                      scale: _isDeleteMode ? 0.9 : 1.0, // scale down when delete mode is enabled
+                                      scale: _isDeleteMode
+                                          ? 0.9
+                                          : 1.0, // scale down when delete mode is enabled
                                       child: Container(
                                         margin: EdgeInsets.all(8),
                                         width: 40,
                                         height: 40,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: _isDeleteMode ? Colors.yellow : Colors.red, // change color when delete mode is enabled
+                                          color: _isDeleteMode
+                                              ? Colors.yellow
+                                              : Colors
+                                                  .red, // change color when delete mode is enabled
                                         ),
-                                        child: Icon(Icons.delete, color: Colors.white),
+                                        child: Icon(Icons.delete,
+                                            color: Colors.white),
                                       ),
                                     ),
                                   ),
@@ -289,73 +294,86 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             child: filteredSppdList.isEmpty
                                 ? Center(
-                              child: Text('No SPPD data available'),
-                            )
+                                    child: Text('No SPPD data available'),
+                                  )
                                 : ListView.builder(
-                              itemCount: filteredSppdList.length,
-                              itemBuilder: (context, index) {
-                                final Animation<double> animation = Tween<double>(
-                                  begin: 0.0,
-                                  end: 1.0,
-                                ).animate(
-                                  CurvedAnimation(
-                                    parent: animationController,
-                                    curve: Interval(
-                                      (1 / filteredSppdList.length) * index,
-                                      1.0,
-                                      curve: Curves.fastOutSlowIn,
-                                    ),
-                                  ),
-                                );
-                                return SppdCard(
-                                  shakeAnimationController: _shakeAnimationController,
-                                  sppd: filteredSppdList[index],
-                                  statusIcon: index % 2 == 0 ? Icons.check_circle : Icons.error,
-                                  onTap: () async {
-                                    if (_isDeleteMode) {
-                                      final shouldDelete = await _showConfirmationDialog(context, filteredSppdList[index].index);
-                                      if (shouldDelete) {
-                                        try {
-                                          Map<String, dynamic> requestBody = {
-                                            'SPPD_MST_SEQ': filteredSppdList[index].index,
-                                          };
-                                          final response = await http.delete(
-                                            Uri.parse('https://${api}/del_sppd.php'),
-                                            headers: {
-                                              'Content-Type': 'application/json',
-                                            },
-                                            body: jsonEncode(requestBody),
-                                          );
-                                          print(response.statusCode);
-                                          if (response.statusCode == 200) {
-                                            print("test ${response.body}");
-                                            setState(() {
-                                              filteredSppdList.removeWhere((sppd) => sppd.index == filteredSppdList[index].index);
-                                            });
+                                    itemCount: filteredSppdList.length,
+                                    itemBuilder: (context, index) {
+                                      return SppdCard(
+                                        shakeAnimationController:
+                                            _shakeAnimationController,
+                                        sppd: filteredSppdList[index],
+                                        statusIcon: index % 2 == 0
+                                            ? Icons.check_circle
+                                            : Icons.error,
+                                        onTap: () async {
+                                          if (_isDeleteMode) {
+                                            final shouldDelete =
+                                                await _showConfirmationDialog(
+                                                    context,
+                                                    filteredSppdList[index]
+                                                        .index);
+                                            if (shouldDelete) {
+                                              try {
+                                                Map<String, dynamic>
+                                                    requestBody = {
+                                                  'SPPD_MST_SEQ':
+                                                      filteredSppdList[index]
+                                                          .index,
+                                                };
+                                                final response =
+                                                    await http.delete(
+                                                  Uri.parse(
+                                                      'http://${api}/del_sppd.php'),
+                                                  headers: {
+                                                    'Content-Type':
+                                                        'application/json',
+                                                  },
+                                                  body: jsonEncode(requestBody),
+                                                );
+                                                print(response.statusCode);
+                                                if (response.statusCode ==
+                                                    200) {
+                                                  print(
+                                                      "test ${response.body}");
+                                                  setState(() {
+                                                    filteredSppdList
+                                                        .removeWhere((sppd) =>
+                                                            sppd.index ==
+                                                            filteredSppdList[
+                                                                    index]
+                                                                .index);
+                                                  });
+                                                } else {
+                                                  throw Exception(
+                                                      'Failed to delete SPPD');
+                                                }
+                                              } catch (e) {
+                                                print(
+                                                    'Error deleting SPPD: $e');
+                                                // Handle error, show toast, etc.
+                                              }
+                                            }
                                           } else {
-                                            throw Exception('Failed to delete SPPD');
+                                            try {
+                                              showModalBottomSheet(
+                                                context: context,
+                                                builder: (context) =>
+                                                    SppdDetails(
+                                                        sppd: filteredSppdList[
+                                                            index]),
+                                                isScrollControlled: true,
+                                              );
+                                            } catch (e) {
+                                              print(
+                                                  'Error fetching last endpoint: $e');
+                                              // Handle error, show toast, etc.
+                                            }
                                           }
-                                        } catch (e) {
-                                          print('Error deleting SPPD: $e');
-                                          // Handle error, show toast, etc.
-                                        }
-                                      }
-                                    } else {
-                                      try {
-                                        showModalBottomSheet(
-                                          context: context,
-                                          builder: (context) => SppdDetails(sppd: filteredSppdList[index]),
-                                          isScrollControlled: true,
-                                        );
-                                      } catch (e) {
-                                        print('Error fetching last endpoint: $e');
-                                        // Handle error, show toast, etc.
-                                      }
-                                    }
-                                  },
-                                );
-                              },
-                            ),
+                                        },
+                                      );
+                                    },
+                                  ),
                           ),
                         ),
                       ],
@@ -382,7 +400,6 @@ class _SppdMainState extends State<SppdMain> with TickerProviderStateMixin {
   }
 }
 
-
 class QuarterCirclePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -404,8 +421,6 @@ class QuarterCirclePainter extends CustomPainter {
     return false;
   }
 }
-
-
 
 class SppdCard extends StatelessWidget {
   final Sppd sppd;
@@ -429,7 +444,8 @@ class SppdCard extends StatelessWidget {
         builder: (context, child) {
           return Transform.rotate(
             angle: _isDeleteMode
-                ? shakeAnimationController.value * 0.05 // Adjust the shaking amplitude as needed
+                ? shakeAnimationController.value *
+                    0.05 // Adjust the shaking amplitude as needed
                 : 0,
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -440,8 +456,6 @@ class SppdCard extends StatelessWidget {
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  bool isWideScreen = constraints.maxWidth > 700;
-
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -503,7 +517,9 @@ class SppdCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 16,),
+                      SizedBox(
+                        height: 16,
+                      ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -516,32 +532,40 @@ class SppdCard extends StatelessWidget {
                                     children: [
                                       Text(
                                         'Tanggal Mulai',
-                                        style: TextStyle(color: Colors.black, fontSize: 12),
+                                        style: TextStyle(
+                                            color: Colors.black, fontSize: 12),
                                       ),
                                       Text(
                                         sppd.tanggalMulai != null
-                                            ? DateFormat('yyyy-MM-dd').format(sppd.tanggalMulai!)
+                                            ? DateFormat('yyyy-MM-dd')
+                                                .format(sppd.tanggalMulai!)
                                             : '-',
-                                        style: TextStyle(color: Colors.black, fontSize: 12),
+                                        style: TextStyle(
+                                            color: Colors.black, fontSize: 12),
                                       ),
                                     ],
                                   ),
                                   SizedBox(width: 16),
-                                  Image.asset('assets/images/line.png',
-                                  height: 90,
-                                  width: 130,),
+                                  Image.asset(
+                                    'assets/images/line.png',
+                                    height: 90,
+                                    width: 130,
+                                  ),
                                   SizedBox(width: 16),
                                   Column(
                                     children: [
                                       Text(
                                         'Tanggal Akhir',
-                                        style: TextStyle(color: Colors.black, fontSize: 12),
+                                        style: TextStyle(
+                                            color: Colors.black, fontSize: 12),
                                       ),
                                       Text(
                                         sppd.tanggalAkhir != null
-                                            ? DateFormat('yyyy-MM-dd').format(sppd.tanggalAkhir!)
+                                            ? DateFormat('yyyy-MM-dd')
+                                                .format(sppd.tanggalAkhir!)
                                             : '-',
-                                        style: TextStyle(color: Colors.black, fontSize: 12),
+                                        style: TextStyle(
+                                            color: Colors.black, fontSize: 12),
                                       ),
                                     ],
                                   ),
@@ -551,6 +575,81 @@ class SppdCard extends StatelessWidget {
                             ],
                           ),
                           SizedBox(height: 16),
+                          // Jumlah Pengikut dan Total Biaya
+                          Container(
+                            padding: EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.blue.shade50,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: Colors.blue.shade200),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(Icons.people,
+                                        color: Colors.blue.shade700, size: 20),
+                                    SizedBox(width: 8),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Pengikut',
+                                          style: TextStyle(
+                                            color: Colors.grey.shade600,
+                                            fontSize: 11,
+                                          ),
+                                        ),
+                                        Text(
+                                          '${sppd.jumlahPengikut} orang',
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                Container(
+                                  width: 1,
+                                  height: 30,
+                                  color: Colors.grey.shade300,
+                                ),
+                                Row(
+                                  children: [
+                                    Icon(Icons.attach_money,
+                                        color: Colors.green.shade700, size: 20),
+                                    SizedBox(width: 8),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Total Biaya',
+                                          style: TextStyle(
+                                            color: Colors.grey.shade600,
+                                            fontSize: 11,
+                                          ),
+                                        ),
+                                        Text(
+                                          'Rp ${sppd.totalBiaya.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.')}',
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       )
                     ],
@@ -564,5 +663,3 @@ class SppdCard extends StatelessWidget {
     );
   }
 }
-
-

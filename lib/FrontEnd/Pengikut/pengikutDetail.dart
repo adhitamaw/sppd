@@ -4,7 +4,6 @@ import 'package:sppd/Backend/AlterFunction.dart';
 
 import '../../Database/Pengikut.dart';
 import '../../Database/PostSppd.dart';
-import '../TickerProvider/PengikutAdapter.dart';
 
 class PengikutDetails extends StatelessWidget {
   final Pengikut pengikut;
@@ -36,7 +35,8 @@ class PengikutDetails extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Text('Jenis Pengikut', style: TextStyle(color: Colors.black)),
+                      Text('Jenis Pengikut',
+                          style: TextStyle(color: Colors.black)),
                       Container(
                         width: 130,
                         padding: EdgeInsets.all(5),
@@ -53,7 +53,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -63,7 +65,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -110,7 +114,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -131,11 +137,14 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
-                      Text('Status Pegawai', style: TextStyle(color: Colors.black)),
+                      Text('Status Pegawai',
+                          style: TextStyle(color: Colors.black)),
                       Container(
                         width: 130,
                         padding: EdgeInsets.all(5),
@@ -178,7 +187,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -199,7 +210,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -245,11 +258,14 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
-                      Text('Jenis Tujuan', style: TextStyle(color: Colors.black)),
+                      Text('Jenis Tujuan',
+                          style: TextStyle(color: Colors.black)),
                       Container(
                         width: 160,
                         padding: EdgeInsets.all(5),
@@ -292,7 +308,9 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
@@ -322,13 +340,15 @@ class PengikutDetails extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Text('Tanggal Berangkat', style: TextStyle(color: Colors.black)),
+                      Text('Tanggal Berangkat',
+                          style: TextStyle(color: Colors.black)),
                       Container(
                         width: 130,
                         padding: EdgeInsets.all(5),
                         color: Colors.grey[300],
                         child: Text(
-                          pengikut.periodeAwal.toString().substring(0, 10),  // Ensure it's converted to String
+                          pengikut.periodeAwal.toString().substring(
+                              0, 10), // Ensure it's converted to String
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 10,
@@ -339,17 +359,21 @@ class PengikutDetails extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 5,),
+                SizedBox(
+                  width: 5,
+                ),
                 Expanded(
                   child: Column(
                     children: [
-                      Text('Tanggal Kembali', style: TextStyle(color: Colors.black)),
+                      Text('Tanggal Kembali',
+                          style: TextStyle(color: Colors.black)),
                       Container(
                         width: 130,
                         padding: EdgeInsets.all(5),
                         color: Colors.grey[300],
                         child: Text(
-                          pengikut.periodeAkhir.toString().substring(0, 10),  // Ensure it's converted to String
+                          pengikut.periodeAkhir.toString().substring(
+                              0, 10), // Ensure it's converted to String
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 10,
@@ -366,7 +390,8 @@ class PengikutDetails extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Tujuan Business Trip', style: TextStyle(color: Colors.black)),
+                Text('Tujuan Business Trip',
+                    style: TextStyle(color: Colors.black)),
                 Container(
                   width: double.infinity,
                   height: 100,

@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:http/http.dart' as http;
-import 'package:sppd/Backend/AlterFunction.dart';
-
 class Harga {
   String HargaTotal;
   String jumlahBarang;
@@ -15,7 +10,6 @@ class Harga {
   });
 
   factory Harga.fromJson(Map<String, dynamic> json) {
-
     return Harga(
       HargaTotal: json['SPPD_FEE_AMT'],
       jumlahBarang: json['ITEM_QTY'] ?? '',

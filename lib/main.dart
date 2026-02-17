@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sppd/FrontEnd/SppdMaster/sppd.dart';
 import 'package:sppd/FrontEnd/TickerProvider/SPPD.dart';
 
 void main() {

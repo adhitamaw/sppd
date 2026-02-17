@@ -1,8 +1,7 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 
-const String api = "172.30.2.193";
+const String api = "localhost/API SPPD MOBILE";
 
 String convertTransportasiDisplayToPost(String displayValue) {
   switch (displayValue) {
@@ -10,7 +9,7 @@ String convertTransportasiDisplayToPost(String displayValue) {
       return 'C8001';
     case 'Domestik':
       return 'D0001';
-    case 'Sppd Pegawai OB Tupoksi':
+    case 'SPPD Pegawai OB Tupoksi':
       return 'SPPD1';
     case 'Otorita Batam':
       return 'JP1';
@@ -40,13 +39,27 @@ String getLastTwoDigits(String input) {
   }
 }
 
-String convertPostToDisplay(String displayValue) {
+String getLastThreeDigits(String input) {
+  if (input.length >= 3) {
+    return input.substring(input.length - 3);
+  } else {
+    return input;
+  }
+}
+
+String convertPostToDisplay(String? displayValue) {
+  // Handle null or empty string
+  if (displayValue == null || displayValue.isEmpty) {
+    return "Tidak Ada";
+  }
+
   switch (displayValue) {
     case 'C8001':
       return 'Pesawat';
     case 'C1901':
       return 'Staff';
-    case 'C3802' || 'C3801':
+    case 'C3802':
+    case 'C3801':
       return 'P2K Pelaksana';
     case 'D0001':
       return 'Domestik';
@@ -66,15 +79,14 @@ String convertPostToDisplay(String displayValue) {
       return 'Complete';
     case '0000':
       return 'Menunggu';
-    case Null || '':
-      return "Tidak Ada";
     default:
       return displayValue;
   }
 }
 
 String formatCurrency(double amount) {
-  final numberFormat = NumberFormat.currency(locale: 'id_ID', symbol: '', decimalDigits: 2);
+  final numberFormat =
+      NumberFormat.currency(locale: 'id_ID', symbol: '', decimalDigits: 2);
   return numberFormat.format(amount);
 }
 

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../Backend/AlterFunction.dart';
 import '../../Database/Harga.dart';
@@ -26,10 +25,11 @@ class _SppdCostDetailState extends State<SppdCostDetail> {
 
     for (var item in hargaList) {
       // Ensure proper formatting and conversion
-      final int jumlah = int.tryParse(
-          item.jumlahBarang.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
-      final int harga = int.tryParse(
-          item.HargaTotal.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+      final int jumlah =
+          int.tryParse(item.jumlahBarang.replaceAll(RegExp(r'[^0-9]'), '')) ??
+              0;
+      final int harga =
+          int.tryParse(item.HargaTotal.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
 
       if (map.containsKey(item.namaBarang)) {
         map[item.namaBarang]!.update(jumlah, harga);
@@ -133,6 +133,4 @@ class _SppdCostDetailState extends State<SppdCostDetail> {
       ),
     );
   }
-
 }
-

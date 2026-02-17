@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:http/http.dart' as http;
-import 'package:sppd/Backend/AlterFunction.dart';
-
 class Employee {
   final String Id;
   final String Nama;
@@ -19,7 +14,6 @@ class Employee {
   });
 
   factory Employee.fromJson(Map<String, dynamic> json) {
-
     return Employee(
       Id: json['EMP_ID'],
       Nama: json['EMP_NM'] ?? '',

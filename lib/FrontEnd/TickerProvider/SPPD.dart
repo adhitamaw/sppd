@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sppd/Database/PostSppd.dart';
 import 'package:sppd/FrontEnd/SppdMaster/sppd.dart';
 
-
 class SppdAdapter extends StatefulWidget {
-
   const SppdAdapter({Key? key}) : super(key: key);
 
   @override
@@ -26,7 +23,6 @@ class _SppdAdapterState extends State<SppdAdapter>
       vsync: this,
     );
     tabBody = SppdMain();
-
   }
 
   @override
@@ -34,8 +30,6 @@ class _SppdAdapterState extends State<SppdAdapter>
     animationController.dispose();
     super.dispose();
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -69,5 +63,4 @@ class _SppdAdapterState extends State<SppdAdapter>
     await Future<dynamic>.delayed(const Duration(milliseconds: 200));
     return true;
   }
-
 }

@@ -11,7 +11,7 @@ import '../../Database/Pengikut.dart';
 import '../../Database/PostSppd.dart';
 
 import '../TickerProvider/PengikutAdapter.dart';
-import '../TickerProvider/SPPD.dart';
+
 class PengikutCreate extends StatefulWidget {
   final Sppd sppd;
 
@@ -22,7 +22,7 @@ class PengikutCreate extends StatefulWidget {
 
 class _PengikutCreateState extends State<PengikutCreate> {
   final _formKey = GlobalKey<FormState>();
-  final DateFormat _dateFormat = DateFormat('yyyyMMdd');
+  final DateFormat _dateFormat = DateFormat('yyyy-MM-dd');
   final _jenisPengikutController = TextEditingController();
   final _wilayahController = TextEditingController();
   final _namaController = TextEditingController();
@@ -45,20 +45,18 @@ class _PengikutCreateState extends State<PengikutCreate> {
   final _tujuanPengikutController = TextEditingController();
   final _statusController = TextEditingController();
 
-  DateTime? _tanggalDikeluarkan;
-  DateTime? _tanggalPermohonan;
   DateTime? _tanggalBerangkat;
   DateTime? _tanggalKembali;
   Employee? selectedEmployee;
-  List<Employee> employee =[];
+  List<Employee> employee = [];
   List<String> provinsiList = [];
-  List<String> kotaList =[];
-  List<String> kodeProvinsi= [];
-  List<String> kodeKota=[];
+  List<String> kotaList = [];
+  List<String> kodeProvinsi = [];
+  List<String> kodeKota = [];
   late String noKtp = '';
   late String jabatan = '';
   late String status = '';
-  late String golongan='';
+  late String golongan = '';
   List<String> wilayah = ['Domestik'];
   List<String> TipeSPPD = ['SPPD Pegawai OB Tupoksi'];
   List<String> JenisSPPD = ['Otorita Batam'];
@@ -90,6 +88,7 @@ class _PengikutCreateState extends State<PengikutCreate> {
       throw Exception('Failed to load SPPD');
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -102,6 +101,7 @@ class _PengikutCreateState extends State<PengikutCreate> {
     filteredSppdList = []; // Initialize filteredSppdList
     fetchSppdList();
   }
+
   void fetchEmployee() async {
     String url = 'http://$api/get_employee.php';
     try {
@@ -122,6 +122,7 @@ class _PengikutCreateState extends State<PengikutCreate> {
       print('Error fetching employee data: $e');
     }
   }
+
   Future<void> fetchPengikutList(String index) async {
     final response = await http.get(
       Uri.parse('http://$api/get_pengikut.php?sppd_mst_seq=$index'),
@@ -145,7 +146,6 @@ class _PengikutCreateState extends State<PengikutCreate> {
     }
   }
 
-
   void fetchProvinsiList() async {
     String url = 'http://$api/get_kota.php';
     try {
@@ -153,8 +153,10 @@ class _PengikutCreateState extends State<PengikutCreate> {
       print(response.statusCode);
       if (response.statusCode == 200) {
         List<dynamic> jsonResponse = json.decode(response.body);
-        provinsiList = jsonResponse.map((e) => e['namaProv'].toString()).toList();
-        kodeProvinsi = jsonResponse.map((e) => e['kodeProv'].toString()).toList();
+        provinsiList =
+            jsonResponse.map((e) => e['namaProv'].toString()).toList();
+        kodeProvinsi =
+            jsonResponse.map((e) => e['kodeProv'].toString()).toList();
       } else {
         print('Request failed with status: ${response.statusCode}.');
       }
@@ -162,14 +164,13 @@ class _PengikutCreateState extends State<PengikutCreate> {
       print('Error fetching provinsi data: $e');
     }
   }
+
   void _showJenis(TextEditingController controller) async {
     String? selectedTransportasi = await showDialog<String>(
       context: context,
       builder: (BuildContext context) {
         String initialValue = controller.text;
         String? selectedValue = initialValue;
-        String displayValue = initialValue;
-
 
         // Filtered list based on search query
         List<String> filteredTransportasiList = List.from(JenisSPPD);
@@ -205,18 +206,15 @@ class _PengikutCreateState extends State<PengikutCreate> {
     if (selectedTransportasi != null) {
       String displayText = selectedTransportasi.replaceAll('C8001', 'Pesawat');
       controller.text = displayText;
-      String postValue = displayText.replaceAll('Pesawat', 'C8001');
-
     }
   }
+
   void _showWilayah(TextEditingController controller) async {
     String? selectedTransportasi = await showDialog<String>(
       context: context,
       builder: (BuildContext context) {
         String initialValue = controller.text;
         String? selectedValue = initialValue;
-        String displayValue = initialValue;
-
 
         // Filtered list based on search query
         List<String> filteredTransportasiList = List.from(wilayah);
@@ -252,18 +250,15 @@ class _PengikutCreateState extends State<PengikutCreate> {
     if (selectedTransportasi != null) {
       String displayText = selectedTransportasi.replaceAll('C8001', 'Pesawat');
       controller.text = displayText;
-      String postValue = displayText.replaceAll('Pesawat', 'C8001');
-
     }
   }
+
   void _showTipe(TextEditingController controller) async {
     String? selectedTransportasi = await showDialog<String>(
       context: context,
       builder: (BuildContext context) {
         String initialValue = controller.text;
         String? selectedValue = initialValue;
-        String displayValue = initialValue;
-
 
         // Filtered list based on search query
         List<String> filteredTransportasiList = List.from(TipeSPPD);
@@ -299,10 +294,9 @@ class _PengikutCreateState extends State<PengikutCreate> {
     if (selectedTransportasi != null) {
       String displayText = selectedTransportasi.replaceAll('C8001', 'Pesawat');
       controller.text = displayText;
-      String postValue = displayText.replaceAll('Pesawat', 'C8001');
-
     }
   }
+
   void _selectEmployeeDialog(TextEditingController controller) async {
     String? selectedEmployee = await showDialog<String>(
       context: context,
@@ -328,7 +322,8 @@ class _PengikutCreateState extends State<PengikutCreate> {
                     onChanged: (value) {
                       setState(() {
                         filteredEmployeeList = employee
-                            .where((emp) => emp.Nama.toLowerCase().contains(value.toLowerCase()))
+                            .where((emp) => emp.Nama.toLowerCase()
+                                .contains(value.toLowerCase()))
                             .toList();
                       });
                     },
@@ -345,9 +340,12 @@ class _PengikutCreateState extends State<PengikutCreate> {
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Golongan: ${getLastTwoDigits(emp.golongan)}'),
-                                Text('Jabatan: ${convertPostToDisplay(emp.jabatan)}'),
-                                Text('Status: ${convertPostToDisplay(emp.statusPegawai)}'),
+                                Text(
+                                    'Golongan: ${getLastTwoDigits(emp.golongan)}'),
+                                Text(
+                                    'Jabatan: ${convertPostToDisplay(emp.jabatan)}'),
+                                Text(
+                                    'Status: ${convertPostToDisplay(emp.statusPegawai)}'),
                               ],
                             ),
                             onTap: () {
@@ -380,15 +378,13 @@ class _PengikutCreateState extends State<PengikutCreate> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     Future<void> selectDate(
-        BuildContext context,
-        DateTime? initialDate,
-        void Function(DateTime) onDateSelected,
-        ) async {
+      BuildContext context,
+      DateTime? initialDate,
+      void Function(DateTime) onDateSelected,
+    ) async {
       final selectedDate = await showDatePicker(
         context: context,
         initialDate: initialDate ?? DateTime.now(),
@@ -400,305 +396,338 @@ class _PengikutCreateState extends State<PengikutCreate> {
         onDateSelected(selectedDate);
       }
     }
-    return  SingleChildScrollView(
-      child : Container(
-        width: double.infinity,
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-          ),
+
+    return SingleChildScrollView(
+        child: Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
         ),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _namaController,
-                          readOnly: true,
-                          decoration: InputDecoration(labelText: 'Nama'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          onTap:(){ _selectEmployeeDialog(_namaController);},
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _namaController,
+                        readOnly: true,
+                        decoration: InputDecoration(labelText: 'Nama'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
+                        ),
+                        onTap: () {
+                          _selectEmployeeDialog(_namaController);
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          if (pengikutList
+                              .any((pengikut) => pengikut.Nama == value)) {
+                            return 'Nama tersebut sudah terdaftar';
+                          }
+
+                          for (var sppd in filteredSppdList) {
+                            List<Pengikut> pengikuts = [];
+                            Future<void> fetchPengikut(String index) async {
+                              List<Pengikut> loadedSppd = [];
+                              final response = await http.get(
+                                Uri.parse(
+                                    'http://$api/get_pengikut.php?sppd_mst_seq=$index'),
+                              );
+
+                              if (response.statusCode == 200) {
+                                List<dynamic> data = json.decode(response.body);
+                                data.forEach((item) {
+                                  Pengikut news = Pengikut.fromJson(item);
+                                  loadedSppd.add(news);
+                                });
+                                setState(() {
+                                  pengikuts = loadedSppd;
+                                });
+                              } else {
+                                throw Exception('Failed to load Pengikut');
+                              }
                             }
-                            if (pengikutList.any((pengikut) => pengikut.Nama == value)) {
-                              return 'Nama tersebut sudah terdaftar';
-                            }
 
-                            for (var sppd in filteredSppdList) {
-                              List<Pengikut> pengikuts = [];
-                              Future<void> fetchPengikut(String index) async {
-                                List<Pengikut> loadedSppd = [];
-                                final response = await http.get(
-                                  Uri.parse('http://$api/get_pengikut.php?sppd_mst_seq=$index'),
-                                );
-
-                                if (response.statusCode == 200) {
-                                  List<dynamic> data = json.decode(response.body);
-                                  data.forEach((item) {
-                                    Pengikut news = Pengikut.fromJson(item);
-                                    loadedSppd.add(news);
-                                  });
-                                  setState(() {
-                                    pengikuts = loadedSppd;
-
-                                  });
-                                } else {
-                                  throw Exception('Failed to load Pengikut');
+                            for (var pengikut in pengikuts) {
+                              if (pengikut.Nama == value) {
+                                if (pengikut.periodeAkhir != null &&
+                                    sppd.tanggalMulai != null &&
+                                    sppd.tanggalAkhir != null &&
+                                    pengikut.periodeAkhir!
+                                        .isAfter(sppd.tanggalMulai!)) {
+                                  return 'Nama tersebut sedang dalam perjalanan';
                                 }
                               }
-
-                              for (var pengikut in pengikuts) {
-                                if (pengikut.Nama == value) {
-                                  if (pengikut.periodeAkhir != null &&
-                                      sppd.tanggalMulai != null &&
-                                      sppd.tanggalAkhir != null &&
-                                      pengikut.periodeAkhir!.isAfter(sppd.tanggalMulai!)) {
-                                    return 'Nama tersebut sedang dalam perjalanan';
-                                  }
-                                }
-                              }
                             }
-                            return null;
-                          },
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _jenisPengikutController,
+                        readOnly: true,
+                        onTap: () {
+                          _showJenis(_jenisPengikutController);
+                        },
+                        decoration:
+                            InputDecoration(labelText: 'Jenis Pengikut'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
                         ),
-                      ],
-                    ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      )
+                    ],
                   ),
-
-                ],
-              ),
-              SizedBox(height: 10,),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _jenisPengikutController,
-                          readOnly: true,
-                          onTap: (){
-                            _showJenis(_jenisPengikutController);
-                          },
-                          decoration: InputDecoration(labelText: 'Jenis Pengikut'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-                          },
-                        )
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _wilayahController,
-                          readOnly: true,
-                          decoration: InputDecoration(labelText: 'Wilayah'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          onTap:(){ _showWilayah(_wilayahController);},
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-
-                          },
-                        )
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          readOnly: true,
-                          controller: _tipeSppdController,
-                          decoration: InputDecoration(labelText: 'Tipe Sppd'),
-                          onTap: (){
-                            _showTipe(_tipeSppdController);
-                          },
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-
-                          },
-                        )
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _tanggalBerangkatController,
-                          decoration: InputDecoration(labelText: 'Tanggal Berangkat'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          onTap: () async {
-                            final selectedDate = await selectDate(
-                              context,
-                              _tanggalBerangkat,
-                                  (date) {
-                                setState(() {
-                                  _tanggalBerangkat = date;
-                                  _tanggalBerangkatController.text =
-                                      _dateFormat.format(date);
-                                });
-                              },
-                            );
-                          },
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-
-                          },
+                ),
+                SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _wilayahController,
+                        readOnly: true,
+                        decoration: InputDecoration(labelText: 'Wilayah'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
                         ),
-                      ],
-                    ),
+                        onTap: () {
+                          _showWilayah(_wilayahController);
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      )
+                    ],
                   ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _tanggalKembaliController,
-                          decoration: InputDecoration(labelText: 'Tanggal Kembali'),
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          onTap: () async {
-                            final selectedDate = await selectDate(
-                              context,
-                              _tanggalKembali,
-                                  (date) {
-                                setState(() {
-                                  _tanggalKembali = date;
-                                  _tanggalKembaliController.text =
-                                      _dateFormat.format(date);
-                                });
-                              },
-                            );
-                          },
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-
-                          },
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        readOnly: true,
+                        controller: _tipeSppdController,
+                        decoration: InputDecoration(labelText: 'Tipe Sppd'),
+                        onTap: () {
+                          _showTipe(_tipeSppdController);
+                        },
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
                         ),
-                      ],
-                    ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      )
+                    ],
                   ),
-                ],
-              ),
-              SizedBox(height: 14,),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        TextFormField(
-                          controller: _keteranganLainController,
-                          decoration: InputDecoration(
-                            labelText: 'Tujuan Bisnis',
-                            filled: true,
-                            fillColor: Colors.transparent,
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.grey,
-                                width: 1.0,
-                              ),
-                            ),
-
-                          ),
-
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Colors.grey[600],
-                          ),
-                          maxLines: null,
-                          minLines: 5,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Mohon isi data dengan benar';
-                            }
-                            return null;
-                          },
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _tanggalBerangkatController,
+                        decoration:
+                            InputDecoration(labelText: 'Tanggal Berangkat'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
                         ),
-                        SizedBox(height: 15,),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                submitForm(context);
-                              }
+                        onTap: () async {
+                          await selectDate(
+                            context,
+                            _tanggalBerangkat,
+                            (date) {
+                              setState(() {
+                                _tanggalBerangkat = date;
+                                _tanggalBerangkatController.text =
+                                    _dateFormat.format(date);
+                              });
                             },
-                            child: Text('Submit'),
+                          );
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _tanggalKembaliController,
+                        decoration:
+                            InputDecoration(labelText: 'Tanggal Kembali'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
+                        ),
+                        onTap: () async {
+                          await selectDate(
+                            context,
+                            _tanggalKembali,
+                            (date) {
+                              setState(() {
+                                _tanggalKembali = date;
+                                _tanggalKembaliController.text =
+                                    _dateFormat.format(date);
+                              });
+                            },
+                          );
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 14,
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      TextFormField(
+                        controller: _keteranganLainController,
+                        decoration: InputDecoration(
+                          labelText: 'Tujuan Bisnis',
+                          filled: true,
+                          fillColor: Colors.transparent,
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.grey,
+                              width: 1.0,
+                            ),
                           ),
                         ),
-                      ],
-                    ),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey[600],
+                        ),
+                        maxLines: null,
+                        minLines: 5,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Mohon isi data dengan benar';
+                          }
+                          return null;
+                        },
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Align(
+                        alignment: Alignment.bottomRight,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (_formKey.currentState!.validate()) {
+                              // Validasi tambahan untuk memastikan employee sudah dipilih
+                              if (noKtp.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                        '⚠ Mohon pilih pegawai terlebih dahulu'),
+                                    backgroundColor: Colors.orange,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              print('=== VALIDASI BERHASIL ===');
+                              print('noKtp: $noKtp');
+                              print('status: $status');
+                              print('golongan: $golongan');
+                              print('jabatan: $jabatan');
+
+                              submitForm(context);
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                      '⚠ Mohon isi semua data yang diperlukan'),
+                                  backgroundColor: Colors.orange,
+                                ),
+                              );
+                            }
+                          },
+                          child: Text('Submit'),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-
-            ],
-          ),
-
+                ),
+              ],
+            ),
+          ],
         ),
-      )
-    );
-
+      ),
+    ));
   }
 
   void submitForm(BuildContext context) async {
@@ -708,7 +737,32 @@ class _PengikutCreateState extends State<PengikutCreate> {
     final String tipe = _tipeSppdController.text;
     final String tujuanBisnis = _keteranganLainController.text;
     final String wilayah = _wilayahController.text;
-    final String jenisTujuan = _jenisTujuanController.text;
+
+    // Convert tanggal from yyyy-MM-dd to yyyyMMdd (char(8) format)
+    final String tanggalBerangkat = _tanggalBerangkatController.text.isNotEmpty
+        ? DateFormat('yyyyMMdd').format(
+            DateFormat('yyyy-MM-dd').parse(_tanggalBerangkatController.text))
+        : '';
+    final String tanggalKembali = _tanggalKembaliController.text.isNotEmpty
+        ? DateFormat('yyyyMMdd').format(
+            DateFormat('yyyy-MM-dd').parse(_tanggalKembaliController.text))
+        : '';
+
+    print('=== SUBMIT PENGIKUT FORM ===');
+    print('PTCPNT_ID: $noKtp');
+    print('SPPD_MST_SEQ: ${widget.sppd.index}');
+    print('PTCPNT_NM: $Nama');
+    print('SPPD_STR_DT: $tanggalBerangkat (char(8) format)');
+    print('SPPD_END_DT: $tanggalKembali (char(8) format)');
+    print('SPPD_STAT_CD: $status');
+    print('GRD_CD: $golongan');
+    print('SPPD_CLS_CD: $jabatan');
+    print('kodeBerangkat (raw): ${widget.sppd.kodeBerangkat}');
+    print(
+        'kodeBerangkat (3 digits): ${getLastThreeDigits(widget.sppd.kodeBerangkat)}');
+    print('kodeTujuan (raw): ${widget.sppd.kodeTujuan}');
+    print(
+        'kodeTujuan (3 digits): ${getLastThreeDigits(widget.sppd.kodeTujuan)}');
 
     // Prepare the request body
     final Map<String, dynamic> body = {
@@ -718,18 +772,18 @@ class _PengikutCreateState extends State<PengikutCreate> {
       'PTCPNT_NM': Nama,
       'GVRMT_ORG_NM': widget.sppd.organisasi,
       'SPPD_TP_CD': convertTransportasiDisplayToPost(tipe),
-      'ORG_MGMT_NO': widget.sppd.kodeBerangkat,
+      'ORG_MGMT_NO': getLastThreeDigits(widget.sppd.kodeBerangkat),
       'SPPD_ORG_MEMO': widget.sppd.berangkat,
-      'DEST_MGMT_NO': widget.sppd.kodeTujuan,
+      'DEST_MGMT_NO': getLastThreeDigits(widget.sppd.kodeTujuan),
       'SPPD_DEST_MEMO': widget.sppd.tujuan,
-      'SPPD_STR_DT': _tanggalBerangkatController.text,
-      'SPPD_END_DT': _tanggalKembaliController.text,
+      'SPPD_STR_DT': tanggalBerangkat,
+      'SPPD_END_DT': tanggalKembali,
       'SPPD_OBJ_MEMO': tujuanBisnis,
       'REGN_TP_CD': convertTransportasiDisplayToPost(wilayah),
       'SPPD_STAT_CD': status,
       'GRD_CD': golongan,
       'SPPD_CLS_CD': jabatan,
-      'DEST_TP_CD': convertPostToDisplay("Dalam Kota"),
+      'DEST_TP_CD': convertTransportasiDisplayToPost("Dalam Kota"),
     };
 
     try {
@@ -738,49 +792,84 @@ class _PengikutCreateState extends State<PengikutCreate> {
         body: body,
       );
 
-      print('Response status: ${response.statusCode}');
-      print('Response body: ${response.body}');
+      print('=== RESPONSE ===');
+      print('Status Code: ${response.statusCode}');
+      print('Response Body: ${response.body}');
 
       if (response.statusCode == 200) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Data berhasil disimpan'),
-          ),
-        );
+        // Parse JSON response
+        try {
+          final jsonResponse = json.decode(response.body);
 
-        // Clear form fields after successful submission
-        _jenisPengikutController.clear();
-        _wilayahController.clear();
-        _namaController.clear();
-        _noKtpNipController.clear();
-        _statusPegawaiController.clear();
-        _tipeOrganisasiController.clear();
-        _organisasiPengikutController.clear();
-        _golonganController.clear();
-        _jabatanController.clear();
-        _tipeSppdController.clear();
-        _jenisTujuanController.clear();
-        _berangkatController.clear();
-        _tujuanController.clear();
-        _tanggalBerangkatController.clear();
-        _tanggalKembaliController.clear();
-        _berangkatPengikutController.clear();
-        _transportasiPengikutController.clear();
-        _keteranganLainController.clear();
-        _asalPengikutController.clear();
-        _tujuanPengikutController.clear();
-        _statusController.clear();
+          if (jsonResponse['success'] == true) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('✓ Data pengikut berhasil disimpan'),
+                backgroundColor: Colors.green,
+              ),
+            );
 
-        // Navigate to another screen after successful submission
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => PengikutAdapter(sppd: widget.sppd)),
-        );
+            // Clear form fields after successful submission
+            setState(() {
+              _jenisPengikutController.clear();
+              _wilayahController.clear();
+              _namaController.clear();
+              _noKtpNipController.clear();
+              _statusPegawaiController.clear();
+              _tipeOrganisasiController.clear();
+              _organisasiPengikutController.clear();
+              _golonganController.clear();
+              _jabatanController.clear();
+              _tipeSppdController.clear();
+              _jenisTujuanController.clear();
+              _berangkatController.clear();
+              _tujuanController.clear();
+              _tanggalBerangkatController.clear();
+              _tanggalKembaliController.clear();
+              _berangkatPengikutController.clear();
+              _transportasiPengikutController.clear();
+              _keteranganLainController.clear();
+              _asalPengikutController.clear();
+              _tujuanPengikutController.clear();
+              _statusController.clear();
+              noKtp = '';
+              jabatan = '';
+              status = '';
+              golongan = '';
+            });
+
+            // Navigate and force refresh with pushReplacement
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => PengikutAdapter(sppd: widget.sppd)),
+            );
+          } else {
+            // Database error
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                    '✗ Error: ${jsonResponse['message'] ?? 'Gagal menyimpan data'}'),
+                backgroundColor: Colors.red,
+                duration: Duration(seconds: 5),
+              ),
+            );
+          }
+        } catch (e) {
+          print('Error parsing JSON: $e');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('✗ Error: Invalid response from server'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
       } else {
-        // Show error message if the request fails
+        // HTTP error
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Gagal menyimpan data'),
+            content: Text('✗ HTTP Error ${response.statusCode}'),
+            backgroundColor: Colors.red,
           ),
         );
       }
@@ -789,7 +878,9 @@ class _PengikutCreateState extends State<PengikutCreate> {
       print('Error posting data: $e');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Terjadi kesalahan saat menyimpan data'),
+          content: Text('✗ Network error: $e'),
+          backgroundColor: Colors.red,
+          duration: Duration(seconds: 5),
         ),
       );
     }

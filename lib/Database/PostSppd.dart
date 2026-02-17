@@ -21,6 +21,8 @@ class Sppd {
   final String kodeTujuan;
   final String tujuan;
   final String maksud;
+  final int jumlahPengikut;
+  final double totalBiaya;
 
   Sppd({
     required this.index,
@@ -38,6 +40,8 @@ class Sppd {
     required this.maksud,
     required this.kodeBerangkat,
     required this.kodeTujuan,
+    this.jumlahPengikut = 0,
+    this.totalBiaya = 0.0,
   });
 
   factory Sppd.fromJson(Map<String, dynamic> json) {
@@ -60,24 +64,27 @@ class Sppd {
       tanggalMulai: parseDate(json['SPPD_STR_DT']),
       tanggalAkhir: parseDate(json['SPPD_END_DT']),
       tipeOrganisasi: json['ORG_CD'] ?? '',
-      transportasi: convertPostToDisplay(json['TRSPT_CD']) ?? '',
+      transportasi: convertPostToDisplay(json['TRSPT_CD']),
       status: json['STAT_CD'] ?? '',
       organisasi: json['ORG_NM'] ?? '',
       berangkat: json['SPPD_ORG_MEMO'] ?? '',
       tujuan: json['SPPD_DEST_MEMO'] ?? '',
       maksud: json['PURPS_CNTT'] ?? '',
       kodeBerangkat: json['ORG_MGMT_NO'] ?? '',
-      kodeTujuan:  json['DEST_MGMT_NO'] ?? '',
+      kodeTujuan: json['DEST_MGMT_NO'] ?? '',
+      jumlahPengikut:
+          int.tryParse(json['jumlah_pengikut']?.toString() ?? '0') ?? 0,
+      totalBiaya:
+          double.tryParse(json['total_biaya']?.toString() ?? '0.0') ?? 0.0,
     );
   }
-
 
   void submitForm(BuildContext context) async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
       final response = await http.post(
-        Uri.parse('http://172.30.6.153/add_sppd.php'),
+        Uri.parse('http://${api}/add_sppd.php'),
         body: {
           'SPPD_DOC_NO': noSppd,
           'SPPD_ISSU_DT': tanggalDikeluarkan != null
@@ -86,12 +93,10 @@ class Sppd {
           'RQEST_DT': tanggalPermohonan != null
               ? _dateFormat.format(tanggalPermohonan!)
               : '',
-          'SPPD_STR_DT': tanggalMulai != null
-              ? _dateFormat.format(tanggalMulai!)
-              : '',
-          'SPPD_END_DT': tanggalAkhir != null
-              ? _dateFormat.format(tanggalAkhir!)
-              : '',
+          'SPPD_STR_DT':
+              tanggalMulai != null ? _dateFormat.format(tanggalMulai!) : '',
+          'SPPD_END_DT':
+              tanggalAkhir != null ? _dateFormat.format(tanggalAkhir!) : '',
           'ORG_CD': tipeOrganisasi,
           'TRSPT_CD': transportasi,
           'STAT_CD': status,
@@ -113,10 +118,10 @@ class Sppd {
   }
 
   Future<void> selectDate(
-      BuildContext context,
-      DateTime? initialDate,
-      void Function(DateTime) onDateSelected,
-      ) async {
+    BuildContext context,
+    DateTime? initialDate,
+    void Function(DateTime) onDateSelected,
+  ) async {
     final selectedDate = await showDatePicker(
       context: context,
       initialDate: initialDate ?? DateTime.now(),
